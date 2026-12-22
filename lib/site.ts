@@ -8,6 +8,7 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/raphael-e-valdez/",
     email: "mailto:raphael.valdez.e@gmail.com",
     whatsapp: "https://wa.me/639605805215",
+    viber: "viber://chat?number=%2B639605805215",
   },
 } as const;
 
