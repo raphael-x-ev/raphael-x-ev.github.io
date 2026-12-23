@@ -4,73 +4,111 @@ import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { EmailIcon } from "@/components/ui/icons";
 
+const EMAIL = "raphael.valdez.e@gmail.com";
+
 export function EmailButton({ className = "" }: { className?: string }) {
   const [isOpen, setIsOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const email = "raphael.valdez.e@gmail.com";
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(email);
+    navigator.clipboard.writeText(EMAIL);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const modalContent = isOpen && mounted ? (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-space-indigo-100/80 backdrop-blur-md p-4">
-      <div className="relative w-full max-w-md rounded-2xl border border-space-indigo-300 bg-space-indigo-200 p-6 shadow-2xl flex flex-col gap-4 text-parchment">
-        <div className="flex items-center justify-between border-b border-space-indigo-300 pb-3">
-          <div className="flex items-center gap-2.5">
-            <div className="rounded-lg bg-space-indigo-300 p-2 text-almond-silk">
-              <EmailIcon className="w-5 h-5" />
+  const modalContent = isOpen ? (
+      <div
+        className="fixed inset-0 z-[9999] flex items-center justify-center bg-void/80 p-4 backdrop-blur-md"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) setIsOpen(false);
+        }}
+      >
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="email-modal-title"
+          className="relative w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-noctilucent-850 p-6 text-cream shadow-[0_30px_90px_-20px_rgba(0,0,0,0.95)] sm:p-7"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-aqua/80 to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-ultramarine/25 blur-3xl"
+          />
+
+          <div className="relative flex items-start justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-aqua/25 bg-aqua/10 text-aqua">
+                <EmailIcon className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-aqua/80">
+                  Open channel
+                </p>
+                <h3
+                  id="email-modal-title"
+                  className="mt-1 text-lg font-semibold text-cream"
+                >
+                  Email Contact
+                </h3>
+              </div>
             </div>
-            <h3 className="text-lg font-semibold">Email Contact</h3>
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full border border-white/10 bg-white/[0.03] text-sm text-mist transition-colors hover:border-white/25 hover:text-cream"
+              aria-label="Close modal"
+            >
+              ✕
+            </button>
           </div>
-          <button
-            onClick={() => setIsOpen(false)}
-            className="cursor-pointer rounded-lg p-1.5 text-lilac-ash-800 transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[2px_2px_0_0_var(--color-space-indigo-600)] hover:bg-space-indigo-300 hover:text-parchment active:translate-x-[1px] active:translate-y-[2px] active:shadow-none"
-            aria-label="Close modal"
-          >
-            ✕
-          </button>
-        </div>
 
-        <p className="text-sm text-lilac-ash-900 leading-relaxed">
-          Get in touch with me via email using the address below or open your mail client:
-        </p>
+          <p className="relative mt-5 text-sm leading-relaxed text-mist">
+            Reach out directly using the address below, or open your mail client.
+          </p>
 
-        <div className="flex items-center justify-between rounded-xl border border-space-indigo-300 bg-space-indigo-100 p-4 font-mono text-sm sm:text-base text-almond-silk">
-          <span className="truncate mr-2">{email}</span>
-          <button
-            onClick={handleCopy}
-            className="cursor-pointer rounded-lg bg-space-indigo-300 px-3 py-1.5 text-xs font-sans font-semibold text-parchment transition-[background-color,box-shadow,transform] duration-300 ease-out shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),3px_3px_0_0_var(--color-space-indigo-600)] hover:bg-dusty-grape active:translate-x-[1px] active:translate-y-[2px] active:shadow-none shrink-0"
-          >
-            {copied ? "Copied!" : "Copy"}
-          </button>
-        </div>
+          <div className="relative mt-5 flex flex-col gap-3 rounded-2xl border border-white/10 bg-void/60 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <span className="break-all font-mono text-[13px] leading-relaxed text-aqua sm:text-[15px]">
+              {EMAIL}
+            </span>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="w-fit shrink-0 cursor-pointer self-start rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-cream transition-colors hover:border-aqua/40 hover:text-aqua sm:self-auto"
+            >
+              {copied ? "Copied" : "Copy"}
+            </button>
+          </div>
 
-        <div className="flex gap-3 pt-2">
-          <a
-            href={`mailto:${email}`}
-            className="flex-1 rounded-xl bg-almond-silk px-4 py-2.5 text-center text-sm font-semibold text-space-indigo-100 transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[inset_0_1px_0_0_rgba(255,255,255,0.45),4px_4px_0_0_var(--color-almond-silk-400)] active:translate-x-[2px] active:translate-y-[3px] active:shadow-none hover:bg-parchment"
-          >
-            Send Email
-          </a>
-          <button
-            onClick={() => setIsOpen(false)}
-            className="cursor-pointer rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-4 py-2.5 text-sm font-semibold text-parchment transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),4px_4px_0_0_var(--color-space-indigo-600)] active:translate-x-[2px] active:translate-y-[3px] active:shadow-none hover:bg-dusty-grape"
-          >
-            Close
-          </button>
+          <div className="relative mt-5 flex flex-col gap-2.5 sm:flex-row">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="flex-1 rounded-full bg-aqua px-4 py-2.5 text-center text-sm font-semibold text-void transition-colors hover:bg-aqua-bright"
+            >
+              Send Email
+            </a>
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="cursor-pointer rounded-full border border-white/10 bg-white/[0.03] px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:border-white/20 hover:bg-white/[0.07]"
+            >
+              Close
+            </button>
+          </div>
         </div>
       </div>
-    </div>
-  ) : null;
+    ) : null;
 
   return (
     <>
@@ -79,11 +117,11 @@ export function EmailButton({ className = "" }: { className?: string }) {
         className={`cursor-pointer ${className}`}
         type="button"
       >
-        <EmailIcon className="w-4 h-4" />
+        <EmailIcon className="h-4 w-4" />
         <span>Email</span>
       </button>
 
-      {mounted && modalContent ? createPortal(modalContent, document.body) : null}
+      {modalContent ? createPortal(modalContent, document.body) : null}
     </>
   );
 }

@@ -10,26 +10,43 @@ export function BuildLogCard({ log }: { log: WorkLogEntry }) {
   const previewLines = lines.slice(0, 3).join("\n");
   const hasMore = lines.length > 3;
 
+  const toggle = () => setIsExpanded((value) => !value);
+
   return (
     <article
-      onClick={() => setIsExpanded(!isExpanded)}
-      className="flex flex-col gap-3 rounded-xl border border-space-indigo-300 bg-space-indigo-200/40 p-5 shadow-sm cursor-pointer transition-colors hover:border-space-indigo-400"
+      onClick={toggle}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggle();
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-expanded={isExpanded}
+      className="group cursor-pointer rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-all duration-300 hover:border-aqua/25 hover:bg-white/[0.035] focus-visible:border-aqua/50 sm:p-6"
     >
-      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 border-b border-space-indigo-300/60 pb-2">
-        <h3 className="text-base font-semibold text-parchment">
-          {log.title}
+      <div className="flex flex-col gap-2 border-b border-white/10 pb-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+        <h3 className="flex items-start gap-3 text-base font-semibold text-cream sm:text-lg">
+          <span
+            aria-hidden="true"
+            className="mt-1 shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-aqua/80"
+          >
+            LOG
+          </span>
+          <span>{log.title}</span>
         </h3>
-        <span className="text-xs font-medium text-almond-silk text-nowrap">
+        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-mist">
           {log.date}
         </span>
       </div>
 
       {log.tags.length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
+        <div className="mt-4 flex flex-wrap gap-1.5">
           {log.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-md bg-space-indigo-300 px-2 py-0.5 text-xs font-medium text-almond-silk border border-space-indigo-400/50"
+              className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-cream/70"
             >
               {tag}
             </span>
@@ -37,14 +54,14 @@ export function BuildLogCard({ log }: { log: WorkLogEntry }) {
         </div>
       )}
 
-      <div className="text-lilac-ash-900 whitespace-pre-line text-sm leading-relaxed">
+      <div className="mt-4 whitespace-pre-line text-sm leading-relaxed text-mist">
         {isExpanded ? log.content : previewLines}
         {!isExpanded && hasMore && "..."}
       </div>
 
       {hasMore && (
-        <span className="mt-1 w-fit text-xs font-semibold text-almond-silk hover:text-parchment transition-colors">
-          {isExpanded ? "Show Less ↑" : "Show More ↓"}
+        <span className="mt-4 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-aqua transition-colors group-hover:text-cream">
+          {isExpanded ? "Show less ↑" : "Show more ↓"}
         </span>
       )}
     </article>
