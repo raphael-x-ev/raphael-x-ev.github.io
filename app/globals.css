@@ -1,67 +1,89 @@
 @import "tailwindcss";
 
 @theme {
-  --color-space-indigo: #22223b;
-  --color-space-indigo-100: #07070c;
-  --color-space-indigo-200: #0d0d17;
-  --color-space-indigo-300: #141423;
-  --color-space-indigo-400: #1b1b2f;
-  --color-space-indigo-500: #22223b;
-  --color-space-indigo-600: #40406f;
-  --color-space-indigo-700: #6060a3;
-  --color-space-indigo-800: #9595c2;
-  --color-space-indigo-900: #cacae0;
+  --color-void: #05070c;
+  --color-noctilucent-950: #060911;
+  --color-noctilucent-900: #090d16;
+  --color-noctilucent-850: #0b111d;
+  --color-noctilucent-800: #0f1726;
+  --color-noctilucent-700: #162138;
+  --color-noctilucent-600: #1e2c49;
 
-  --color-dusty-grape: #4a4e69;
-  --color-dusty-grape-100: #0f1015;
-  --color-dusty-grape-200: #1e1f2a;
-  --color-dusty-grape-300: #2c2f3f;
-  --color-dusty-grape-400: #3b3e54;
-  --color-dusty-grape-500: #4a4e69;
-  --color-dusty-grape-600: #666b8f;
-  --color-dusty-grape-700: #8b8fac;
-  --color-dusty-grape-800: #b1b4c8;
-  --color-dusty-grape-900: #d8dae3;
+  --color-ultramarine: #2e4ad1;
+  --color-ultramarine-light: #526cf0;
 
-  --color-lilac-ash: #9a8c98;
-  --color-lilac-ash-100: #1f1c1f;
-  --color-lilac-ash-200: #3f383e;
-  --color-lilac-ash-300: #5e535c;
-  --color-lilac-ash-400: #7d6f7b;
-  --color-lilac-ash-500: #9a8c98;
-  --color-lilac-ash-600: #aea4ad;
-  --color-lilac-ash-700: #c3bbc1;
-  --color-lilac-ash-800: #d7d2d6;
-  --color-lilac-ash-900: #ebe8ea;
+  --color-aqua: #8ceaef;
+  --color-aqua-bright: #c3f7fa;
 
-  --color-almond-silk: #c9ada7;
-  --color-almond-silk-100: #2e1f1c;
-  --color-almond-silk-200: #5b3e38;
-  --color-almond-silk-300: #895d54;
-  --color-almond-silk-400: #ad8279;
-  --color-almond-silk-500: #c9ada7;
-  --color-almond-silk-600: #d4bdb8;
-  --color-almond-silk-700: #dececa;
-  --color-almond-silk-800: #e9dedc;
-  --color-almond-silk-900: #f4efed;
+  --color-cream: #ece8de;
+  --color-mist: #95a5bb;
+  --color-slate-blue: #64748b;
 
-  --color-parchment: #f2e9e4;
-  --color-parchment-100: #3f2a1e;
-  --color-parchment-200: #7f543d;
-  --color-parchment-300: #b58165;
-  --color-parchment-400: #d3b5a4;
-  --color-parchment-500: #f2e9e4;
-  --color-parchment-600: #f4ede9;
-  --color-parchment-700: #f7f1ee;
-  --color-parchment-800: #faf6f4;
-  --color-parchment-900: #fcfaf9;
-
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
 }
 
-body {
-  background-color: var(--color-space-indigo-100);
-  color: var(--color-parchment);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-noctilucent-900);
+    background-image:
+      radial-gradient(900px 520px at 82% -8%, rgba(46, 74, 209, 0.16), transparent 62%),
+      radial-gradient(720px 420px at -5% 18%, rgba(140, 234, 239, 0.055), transparent 60%);
+    background-attachment: fixed;
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-aqua);
+    color: var(--color-void);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-aqua);
+    outline-offset: 3px;
+  }
+}
+
+/* Film grain over the whole viewport — sits below modals, above the page. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

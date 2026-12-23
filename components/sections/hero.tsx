@@ -1,87 +1,93 @@
+import Link from "next/link";
+import { Horizon } from "@/components/ui/horizon";
+import { Starfield } from "@/components/ui/starfield";
 import { site } from "@/lib/site";
-import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
-import { WhatsappButton } from "@/components/ui/whatsapp-modal";
-import { EmailButton } from "@/components/ui/email-modal";
 
 export function Hero() {
   return (
-    <section className="flex flex-col gap-8 py-8">
-      <div className="flex flex-col gap-4 rounded-2xl border border-space-indigo-300 bg-space-indigo-200/50 p-8 shadow-sm backdrop-blur">
-        <div className="inline-flex w-fit items-center gap-2 rounded-full bg-space-indigo-300 px-3 py-1 text-xs font-medium text-almond-silk border border-space-indigo-400">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+    <section className="relative isolate overflow-hidden rounded-[1.75rem] border border-white/10 bg-noctilucent-900 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.02)] sm:rounded-[2rem]">
+      <Starfield className="pointer-events-none absolute inset-x-0 top-0 h-[64%] w-full opacity-80" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-32 top-0 h-80 w-80 rounded-full bg-ultramarine/25 blur-[100px]"
+      />
+
+      <div className="relative z-10 px-6 pt-6 sm:px-10 sm:pt-8">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-white/10 pb-4 font-mono text-[10px] uppercase tracking-[0.24em] text-mist">
+          <span>Portfolio / Vol. 02</span>
+          <span className="hidden text-mist/70 sm:inline">Space Age Edition</span>
+          <span className="flex items-center gap-2 text-aqua">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-aqua opacity-70" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-aqua shadow-[0_0_10px_rgba(140,234,239,0.9)]" />
+            </span>
+            Available for opportunities
           </span>
-          Available for Opportunities
-        </div>
-        <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-parchment">
-          {site.name}
-        </h1>
-        <p className="max-w-xl text-lg text-lilac-ash-900 leading-relaxed">
-          {site.description} Crafting robust web applications, scalable architectures, and delightful user experiences.
-        </p>
-        <div className="flex flex-wrap gap-4 pt-2">
-          <a
-            href="/projects"
-            className="rounded-xl bg-almond-silk px-5 py-2.5 text-sm font-semibold text-space-indigo-100 transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[inset_0_1px_0_0_rgba(255,255,255,0.45),4px_4px_0_0_var(--color-almond-silk-400)] active:translate-x-[2px] active:translate-y-[3px] active:shadow-none hover:bg-parchment"
-          >
-            Explore Projects
-          </a>
-          <a
-            href="/career"
-            className="rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-5 py-2.5 text-sm font-semibold text-parchment transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),4px_4px_0_0_var(--color-space-indigo-600)] active:translate-x-[2px] active:translate-y-[3px] active:shadow-none hover:bg-dusty-grape"
-          >
-            View Career
-          </a>
-          <a
-            href="/resume.pdf"
-            download="Raphael_Valdez_Resume.pdf"
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-5 py-2.5 text-sm font-semibold text-almond-silk transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),4px_4px_0_0_var(--color-space-indigo-600)] active:translate-x-[2px] active:translate-y-[3px] active:shadow-none hover:bg-dusty-grape hover:text-parchment"
-          >
-            Download Resume
-          </a>
         </div>
 
-        {/* Social Icons row */}
-        <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-space-indigo-300/60">
-          <a
-            href={site.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm font-medium text-lilac-ash-900 hover:text-almond-silk transition-colors"
-            aria-label="GitHub Profile"
-          >
-            <GithubIcon className="w-5 h-5" />
-            <span>GitHub</span>
-          </a>
-          <a
-            href={site.links.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm font-medium text-lilac-ash-900 hover:text-almond-silk transition-colors"
-            aria-label="LinkedIn Profile"
-          >
-            <LinkedinIcon className="w-5 h-5" />
-            <span>LinkedIn</span>
-          </a>
-          <WhatsappButton className="flex items-center gap-2 text-sm font-medium text-lilac-ash-900 hover:text-almond-silk transition-colors" />
-          <EmailButton className="flex items-center gap-2 text-sm font-medium text-lilac-ash-900 hover:text-almond-silk transition-colors" />
+        <div className="pt-8 sm:pt-11">
+          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-aqua/90 sm:text-[11px]">
+            Software Engineer <span className="mx-1 text-mist/60">/</span> AI Driven
+            Development
+          </p>
+          <h1 className="mt-4 font-display text-[clamp(3.2rem,17vw,10.75rem)] uppercase leading-[0.82] tracking-[-0.015em] text-cream">
+            Raphael E.
+            <br />
+            Valdez
+          </h1>
         </div>
       </div>
 
-      {/* Highlights / Quick Stats Grid */}
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-space-indigo-300 bg-space-indigo-200/30 p-5">
-          <h3 className="text-sm font-medium text-lilac-ash-800">Focus</h3>
-          <p className="mt-1 text-lg font-semibold text-parchment">Full Stack Engineering</p>
-        </div>
-        <div className="rounded-xl border border-space-indigo-300 bg-space-indigo-200/30 p-5">
-          <h3 className="text-sm font-medium text-lilac-ash-800">Stack</h3>
-          <p className="mt-1 text-lg font-semibold text-parchment">React, Next.js, TypeScript</p>
-        </div>
-        <div className="rounded-xl border border-space-indigo-300 bg-space-indigo-200/30 p-5">
-          <h3 className="text-sm font-medium text-lilac-ash-800">Location</h3>
-          <p className="mt-1 text-lg font-semibold text-parchment">Remote / Global</p>
+      <Horizon className="pointer-events-none relative z-10 -mt-3 h-[150px] w-full sm:-mt-6 sm:h-[220px]" />
+
+      <div className="relative z-10 px-6 pb-8 sm:px-10 sm:pb-10">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_240px] lg:items-end lg:gap-12">
+          <div>
+            <p className="max-w-2xl text-base leading-relaxed text-cream/80 sm:text-lg">
+              {site.description}
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                href="/projects"
+                className="group inline-flex items-center gap-2 rounded-full bg-aqua px-5 py-2.5 text-sm font-semibold text-void shadow-[0_0_30px_rgba(140,234,239,0.22)] transition-all duration-300 hover:bg-aqua-bright hover:shadow-[0_0_38px_rgba(140,234,239,0.35)]"
+              >
+                Explore Projects
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                >
+                  ↗
+                </span>
+              </Link>
+              <Link
+                href="/career"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-2.5 text-sm font-semibold text-cream transition-colors duration-300 hover:border-aqua/40 hover:bg-white/[0.07] hover:text-aqua"
+              >
+                View Career
+              </Link>
+              <a
+                href="/resume.pdf"
+                download="Raphael_Valdez_Resume.pdf"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 px-5 py-2.5 text-sm font-medium text-mist transition-colors duration-300 hover:border-white/20 hover:text-cream sm:w-auto"
+              >
+                Download Resume
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="hidden border-l border-white/10 pl-5 font-mono text-[10px] uppercase leading-[1.9] tracking-[0.2em] text-mist lg:block">
+            <p className="text-aqua">Noctilucent / AI</p>
+            <p>
+              Human-led.
+              <br />
+              AI-accelerated.
+              <br />
+              Shipped above the noise.
+            </p>
+            <p className="mt-3 text-mist/50">In orbit since 2017</p>
+          </div>
         </div>
       </div>
     </section>

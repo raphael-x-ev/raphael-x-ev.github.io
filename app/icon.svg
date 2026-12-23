@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bg" cx="72%" cy="10%" r="98%">
+      <stop offset="0" stop-color="#2e4ad1"/>
+      <stop offset="0.46" stop-color="#121e36"/>
+      <stop offset="1" stop-color="#070b13"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#8ceaef" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#8ceaef" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb" cx="38%" cy="32%" r="78%">
+      <stop offset="0" stop-color="#e8feff"/>
+      <stop offset="0.34" stop-color="#8ceaef"/>
+      <stop offset="0.78" stop-color="#2e4ad1"/>
+      <stop offset="1" stop-color="#18298c"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+
+  <!-- stars -->
+  <circle cx="48" cy="12" r="1.6" fill="#ece8de" fill-opacity="0.9"/>
+  <circle cx="13" cy="18" r="1.1" fill="#ece8de" fill-opacity="0.65"/>
+  <circle cx="51" cy="49" r="1.2" fill="#ece8de" fill-opacity="0.5"/>
+  <circle cx="15" cy="47" r="0.9" fill="#8ceaef" fill-opacity="0.8"/>
+
+  <!-- glow + orbit -->
+  <circle cx="32" cy="34" r="24" fill="url(#halo)"/>
+  <ellipse
+    cx="32"
+    cy="34"
+    rx="25"
+    ry="9.5"
+    transform="rotate(-28 32 34)"
+    fill="none"
+    stroke="#8ceaef"
+    stroke-width="3.5"
+  />
+
+  <!-- noctilucent orb -->
+  <circle cx="32" cy="34" r="12.5" fill="url(#orb)"/>
+  <circle cx="32" cy="34" r="12.5" fill="none" stroke="#e8feff" stroke-opacity="0.55" stroke-width="1"/>
+  <path
+    d="M21.7 31.2A11.8 11.8 0 0 1 34.8 22.2"
+    fill="none"
+    stroke="#f4feff"
+    stroke-opacity="0.6"
+    stroke-width="1.7"
+    stroke-linecap="round"
+  />
+
+  <!-- satellite riding the orbit -->
+  <circle cx="54.07" cy="22.26" r="3" fill="#ece8de"/>
+  <circle cx="54.07" cy="22.26" r="1.3" fill="#8ceaef"/>
+</svg>

@@ -1,86 +1,26 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { createPortal } from "react-dom";
+import { useCallback, useState } from "react";
 import { MessagingIcon } from "@/components/ui/icons";
+import {
+  ContactModal,
+  ContactValueRow,
+} from "@/components/ui/contact-modal";
+import {
+  useCopyToClipboard,
+  useEscapeToClose,
+} from "@/components/ui/use-contact-dialog";
+
+const PHONE = "+63 960 580 5215";
+const RAW_PHONE = "639605805215";
 
 export function WhatsappButton({ className = "" }: { className?: string }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const close = useCallback(() => setIsOpen(false), []);
+  const { copied, copy } = useCopyToClipboard(PHONE);
+  useEscapeToClose(isOpen, close);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const phone = "+63 960 580 5215";
-  const rawPhone = "639605805215";
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(phone);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  const viberLink = `viber://chat?number=%2B${rawPhone}`;
-  const modalContent = isOpen && mounted ? (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-space-indigo-100/80 backdrop-blur-md p-4">
-      <div className="relative w-full max-w-md rounded-2xl border border-space-indigo-300 bg-space-indigo-200 p-6 shadow-2xl flex flex-col gap-4 text-parchment">
-        <div className="flex items-center justify-between border-b border-space-indigo-300 pb-3">
-          <div className="flex items-center gap-2.5">
-            <div className="rounded-lg bg-space-indigo-300 p-2 text-almond-silk">
-              <MessagingIcon className="w-5 h-5" />
-            </div>
-            <h3 className="text-lg font-semibold">WhatsApp / Viber Contact</h3>
-          </div>
-          <button
-            onClick={() => setIsOpen(false)}
-            className="cursor-pointer rounded-lg p-1.5 text-lilac-ash-800 transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[2px_2px_0_0_var(--color-space-indigo-600)] hover:bg-space-indigo-300 hover:text-parchment active:translate-x-[1px] active:translate-y-[2px] active:shadow-none"
-            aria-label="Close modal"
-          >
-            ✕
-          </button>
-        </div>
-
-        <p className="text-sm text-lilac-ash-900 leading-relaxed">
-          Connect with me on WhatsApp or Viber using the number below or open a direct chat:
-        </p>
-
-        <div className="flex items-center justify-between rounded-xl border border-space-indigo-300 bg-space-indigo-100 p-4 font-mono text-lg text-almond-silk">
-          <span>{phone}</span>
-          <button
-            onClick={handleCopy}
-            className="cursor-pointer rounded-lg bg-space-indigo-300 px-3 py-1.5 text-xs font-sans font-semibold text-parchment transition-[background-color,box-shadow,transform] duration-300 ease-out shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),3px_3px_0_0_var(--color-space-indigo-600)] hover:bg-dusty-grape active:translate-x-[1px] active:translate-y-[2px] active:shadow-none"
-          >
-            {copied ? "Copied!" : "Copy"}
-          </button>
-        </div>
-
-        <div className="flex gap-3 pt-2">
-          <a
-            href={`https://wa.me/${rawPhone}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 rounded-xl bg-almond-silk px-4 py-2.5 text-center text-sm font-semibold text-space-indigo-100 transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[inset_0_1px_0_0_rgba(255,255,255,0.45),4px_4px_0_0_var(--color-almond-silk-400)] active:translate-x-[2px] active:translate-y-[3px] active:shadow-none hover:bg-parchment"
-          >
-            WhatsApp
-          </a>
-          <a
-            href={viberLink}
-            className="flex-1 rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-4 py-2.5 text-center text-sm font-semibold text-parchment transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),4px_4px_0_0_var(--color-space-indigo-600)] active:translate-x-[2px] active:translate-y-[3px] active:shadow-none hover:bg-dusty-grape"
-          >
-            Viber
-          </a>
-          <button
-            onClick={() => setIsOpen(false)}
-            className="cursor-pointer rounded-xl border border-space-indigo-400 bg-space-indigo-300 px-4 py-2.5 text-sm font-semibold text-parchment transition-[background-color,box-shadow,transform,color] duration-300 ease-out shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),4px_4px_0_0_var(--color-space-indigo-600)] active:translate-x-[2px] active:translate-y-[3px] active:shadow-none hover:bg-dusty-grape"
-          >
-            Close
-          </button>
-        </div>
-      </div>
-    </div>
-  ) : null;
+  const viberLink = `viber://chat?number=%2B${RAW_PHONE}`;
 
   return (
     <>
@@ -89,11 +29,53 @@ export function WhatsappButton({ className = "" }: { className?: string }) {
         className={`cursor-pointer ${className}`}
         type="button"
       >
-        <MessagingIcon className="w-4 h-4" />
+        <MessagingIcon className="h-4 w-4" />
         <span>WhatsApp / Viber</span>
       </button>
 
-      {mounted && modalContent ? createPortal(modalContent, document.body) : null}
+      <ContactModal
+        isOpen={isOpen}
+        onClose={close}
+        labelledBy="whatsapp-modal-title"
+        title="WhatsApp / Viber"
+        icon={<MessagingIcon className="h-5 w-5" />}
+      >
+        <p className="relative mt-5 text-sm leading-relaxed text-mist">
+          Connect on WhatsApp or Viber using the number below, or open a direct
+          chat.
+        </p>
+
+        <ContactValueRow
+          value={PHONE}
+          copied={copied}
+          onCopy={copy}
+          valueClassName="text-base sm:text-lg"
+        />
+
+        <div className="relative mt-5 grid gap-2.5 sm:grid-cols-3">
+          <a
+            href={`https://wa.me/${RAW_PHONE}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-aqua px-4 py-2.5 text-center text-sm font-semibold text-void transition-colors hover:bg-aqua-bright"
+          >
+            WhatsApp
+          </a>
+          <a
+            href={viberLink}
+            className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2.5 text-center text-sm font-semibold text-cream transition-colors hover:border-aqua/35 hover:text-aqua"
+          >
+            Viber
+          </a>
+          <button
+            type="button"
+            onClick={close}
+            className="cursor-pointer rounded-full border border-white/10 bg-transparent px-4 py-2.5 text-sm font-semibold text-mist transition-colors hover:border-white/20 hover:text-cream"
+          >
+            Close
+          </button>
+        </div>
+      </ContactModal>
     </>
   );
 }
