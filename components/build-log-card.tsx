@@ -10,22 +10,8 @@ export function BuildLogCard({ log }: { log: WorkLogEntry }) {
   const previewLines = lines.slice(0, 3).join("\n");
   const hasMore = lines.length > 3;
 
-  const toggle = () => setIsExpanded((value) => !value);
-
   return (
-    <article
-      onClick={toggle}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          toggle();
-        }
-      }}
-      role="button"
-      tabIndex={0}
-      aria-expanded={isExpanded}
-      className="group cursor-pointer rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-all duration-300 hover:border-aqua/25 hover:bg-white/[0.035] focus-visible:border-aqua/50 sm:p-6"
-    >
+    <article className="group relative rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-all duration-300 hover:border-aqua/25 hover:bg-white/[0.035] focus-within:border-aqua/50 sm:p-6">
       <div className="flex flex-col gap-2 border-b border-white/10 pb-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
         <h3 className="flex items-start gap-3 text-base font-semibold text-cream sm:text-lg">
           <span
@@ -60,9 +46,15 @@ export function BuildLogCard({ log }: { log: WorkLogEntry }) {
       </div>
 
       {hasMore && (
-        <span className="mt-4 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-aqua transition-colors group-hover:text-cream">
+        <button
+          type="button"
+          onClick={() => setIsExpanded((value) => !value)}
+          aria-expanded={isExpanded}
+          className="mt-4 inline-flex cursor-pointer items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-aqua transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-cream"
+        >
           {isExpanded ? "Show less ↑" : "Show more ↓"}
-        </span>
+          <span className="sr-only"> for {log.title}</span>
+        </button>
       )}
     </article>
   );

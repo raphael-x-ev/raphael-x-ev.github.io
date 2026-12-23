@@ -20,21 +20,27 @@ export function WhatsappButton({ className = "" }: { className?: string }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen]);
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(PHONE);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(PHONE);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
   };
 
   const viberLink = `viber://chat?number=%2B${RAW_PHONE}`;
 
   const modalContent = isOpen ? (
-      <div
-        className="fixed inset-0 z-[9999] flex items-center justify-center bg-void/80 p-4 backdrop-blur-md"
-        onClick={(event) => {
-          if (event.target === event.currentTarget) setIsOpen(false);
-        }}
-      >
+      <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-hidden="true"
+          onClick={() => setIsOpen(false)}
+          className="absolute inset-0 cursor-default bg-void/80 backdrop-blur-md"
+        />
         <div
           role="dialog"
           aria-modal="true"
