@@ -1,8 +1,9 @@
 export const site = {
   name: "Raphael E. Valdez",
-  title: "Raphael E. Valdez — AI Driven Development | Software Engineer | Portfolio",
+  title:
+    "Raphael E. Valdez — AI Driven Development / Full Stack Development | Software Engineer | Portfolio",
   description:
-    "Software engineer driving AI-assisted development from spec to shipped product — crafting robust web applications, scalable architectures, and delightful user experiences.",
+    "Full-stack software engineer focused on AI Driven Development — turning specs into shipped products with robust web applications, scalable architectures, and delightful user experiences.",
   url: "https://example.com",
   links: {
     github: "https://github.com/raphael-x-ev",

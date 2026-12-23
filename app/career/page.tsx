@@ -14,7 +14,7 @@ export default function CareerPage() {
           <SectionHeading>Career</SectionHeading>
           <p className="max-w-sm text-sm leading-relaxed text-mist">
             Teams, products, and the evolving way I build — now centered on AI
-            Driven Development.
+            Driven Development / Full Stack Development.
           </p>
         </div>
       </header>

@@ -35,8 +35,8 @@ export function AiWorkflow() {
         </div>
         <p className="max-w-md text-sm leading-relaxed text-mist lg:pb-1.5">
           A workflow, not autocomplete. I use AI to move from spec to verified
-          change faster — while architecture, quality, and final judgment stay
-          human.
+          change faster across the full stack — while architecture, quality, and
+          final judgment stay human.
         </p>
       </div>
 

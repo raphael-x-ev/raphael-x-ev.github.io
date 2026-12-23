@@ -31,8 +31,8 @@ export function ContactChannel() {
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-mist sm:text-base">
               Open to new opportunities and interesting collaborations. If
-              you&apos;re building with AI, even better. Pick a channel — the
-              signal is strong.
+              you&apos;re building with AI or need a full-stack partner, even
+              better. Pick a channel — the signal is strong.
             </p>
           </div>
 

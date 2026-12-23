@@ -1,7 +1,7 @@
 import { SectionHeading } from "@/components/ui/section-heading";
 
 const STATS = [
-  { index: "01", label: "Focus", value: "AI Driven Development" },
+  { index: "01", label: "Focus", value: "AI Driven Development / Full Stack Development" },
   {
     index: "02",
     label: "Stack",
