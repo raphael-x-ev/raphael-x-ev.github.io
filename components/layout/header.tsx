@@ -17,8 +17,8 @@ export function Header() {
             <span className="truncate font-display text-lg uppercase leading-none tracking-[0.05em] text-cream">
               {site.name}
             </span>
-            <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.24em] text-mist">
-              AI Driven Development
+            <span className="mt-1 truncate font-mono text-[9px] uppercase tracking-[0.24em] text-mist">
+              Software Developer
             </span>
           </span>
         </Link>

@@ -26,9 +26,14 @@ export function Hero() {
         </div>
 
         <div className="pt-8 sm:pt-11">
-          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-aqua/90 sm:text-[11px]">
-            Software Engineer <span className="mx-1 text-mist/60">/</span> AI Driven
-            Development
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-[0.3em] text-aqua/90 sm:text-[11px]">
+            <span className="whitespace-nowrap">
+              Software Engineer <span className="mx-1 text-mist/60">/</span>
+            </span>
+            <span className="whitespace-nowrap">
+              AI Driven Development <span className="mx-1 text-mist/60">/</span>
+            </span>
+            <span className="whitespace-nowrap">Full Stack Development</span>
           </p>
           <h1 className="mt-4 font-display text-[clamp(3.2rem,17vw,10.75rem)] uppercase leading-[0.82] tracking-[-0.015em] text-cream">
             Raphael E.
