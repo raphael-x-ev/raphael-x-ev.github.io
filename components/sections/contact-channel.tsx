@@ -2,6 +2,7 @@ import { site } from "@/lib/site";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 import { WhatsappButton } from "@/components/ui/whatsapp-modal";
 import { EmailButton } from "@/components/ui/email-modal";
+import { MessageButton } from "@/components/ui/message-modal";
 
 const channelClass =
   "inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-cream transition-all duration-300 hover:border-aqua/40 hover:bg-aqua/10 hover:text-aqua";
@@ -59,6 +60,7 @@ export function ContactChannel() {
             </a>
             <WhatsappButton className={channelClass} />
             <EmailButton className={channelClass} />
+            <MessageButton className={channelClass} />
           </div>
         </div>
       </div>
