@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Raphael E. Valdez — Resume</title>
+<style>
+  @page { size: Letter; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Liberation Sans", Arial, Helvetica, sans-serif;
+    color: #171717;
+    font-size: 10pt;
+    line-height: 1.36;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page { padding: 0.55in 0.62in 0.5in; }
+  a { color: inherit; text-decoration: none; }
+  header { border-bottom: 2px solid #171717; padding-bottom: 10px; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 25pt; letter-spacing: 0.02em; line-height: 1.05; }
+  .headline { margin: 5px 0 0; font-size: 10.5pt; font-weight: 700; color: #1f3f7a; }
+  .contact { margin: 6px 0 0; font-size: 9pt; color: #333; }
+  .contact span { white-space: nowrap; }
+  .sep { color: #888; padding: 0 4px; }
+  section { margin-top: 12px; }
+  h2 {
+    margin: 0 0 6px;
+    font-size: 10pt;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    color: #1f3f7a;
+    border-bottom: 1px solid #b9c2d0;
+    padding-bottom: 3px;
+  }
+  p { margin: 0; }
+  .summary { margin: 0; text-align: justify; }
+  .job { margin-top: 9px; }
+  .job:first-of-type { margin-top: 2px; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .job-title { font-weight: 700; font-size: 10.4pt; }
+  .job-date { font-size: 9pt; color: #444; white-space: nowrap; }
+  .job-company { font-size: 9.6pt; color: #333; font-style: italic; margin-top: 1px; }
+  ul { margin: 3px 0 0; padding-left: 16px; }
+  li { margin: 1.5px 0; }
+  .skills { display: grid; grid-template-columns: 175px 1fr; row-gap: 3px; column-gap: 10px; margin: 0; }
+  .skills dt { font-weight: 700; font-size: 9.6pt; }
+  .skills dd { margin: 0; font-size: 9.6pt; }
+  .project { margin-top: 8px; }
+  .project:first-of-type { margin-top: 2px; }
+  .project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .project-title { font-weight: 700; font-size: 10pt; }
+  .project-date { font-size: 9pt; color: #444; white-space: nowrap; }
+  .project-tools { font-size: 9.3pt; color: #333; margin-top: 1px; }
+  .project p { font-size: 9.7pt; }
+  .inline-list { margin: 0; padding-left: 16px; font-size: 9.7pt; }
+  .inline-list li { margin: 1px 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .small { font-size: 9.7pt; }
+  @media print { .page { padding: 0.55in 0.62in 0.5in; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Raphael E. Valdez</h1>
+    <p class="headline">Frontend Developer | React | Next.js | AI Driven Development</p>
+    <p class="contact">
+      <span>Baguio City, Philippines</span><span class="sep">|</span>
+      <span><a href="mailto:raphael.valdez.e@gmail.com">raphael.valdez.e@gmail.com</a></span><span class="sep">|</span>
+      <span>+639-605-805-215</span><br />
+      <span>Portfolio: <a href="https://raphael-x-ev.github.io/">https://raphael-x-ev.github.io/</a></span><span class="sep">|</span>
+      <span>GitHub: <a href="https://github.com/raphael-x-ev">github.com/raphael-x-ev</a></span><span class="sep">|</span>
+      <span>LinkedIn: <a href="https://www.linkedin.com/in/raphael-e-valdez/">linkedin.com/in/raphael-e-valdez</a></span>
+    </p>
+  </header>
+
+  <section>
+    <h2>Professional Summary</h2>
+    <p class="summary">Frontend Developer with 8+ years of experience building and maintaining React applications, including Progressive Web Apps and client systems for medical and business use. Skilled in JavaScript, TypeScript, Next.js, Redux, TanStack Query and SCSS/SASS or Tailwind CSS. Experienced in transitioning to AI-assisted development using Claude Code, MCP integrations, spec-driven development (SDD) workflows and automation, with a focus on code quality through SonarQube analysis and frontend UI profiling. Delivers static sites with automated CI/CD using GitHub Actions and GitHub Pages.</p>
+  </section>
+
+  <section>
+    <h2>Professional Experience</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">Frontend Developer (React)</span>
+        <span class="job-date">November 2024 – December 2026</span>
+      </div>
+      <div class="job-company">GreyTech Services Inc.</div>
+      <ul>
+        <li>Develop and maintain React front-end applications, focusing on React, Redux and SCSS/SASS, in collaboration with developers and QA.</li>
+        <li>Upgraded and maintain applications on current React versions, applying modern React patterns and keeping dependencies up to date.</li>
+        <li>Use AI tools such as Claude Code, connected through MCP servers to Jira and Confluence (Atlassian), GitLab, Figma, Slack, Grafana and SonarQube, to speed up development, code review and project tracking.</li>
+        <li>Follow a spec-driven development (SDD) workflow, defining requirements and specifications before implementation to keep AI-assisted changes accurate and consistent.</li>
+        <li>Build automation for repetitive development tasks, including ticket lookups, merge request workflows and routine reporting.</li>
+        <li>Run SonarQube analysis to find code smells, bugs and maintainability issues, and fix them before release.</li>
+        <li>Profile frontend UI performance to find rendering bottlenecks and improve responsiveness.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">ReactJS JavaScript Developer</span>
+        <span class="job-date">September 2021 – 2024</span>
+      </div>
+      <div class="job-company">iAccess Vision</div>
+      <ul>
+        <li>Developed and maintained Progressive Web App (PWA) functionality using React, Redux and SCSS/SASS.</li>
+        <li>Collaborated with a small team of developers and QA to deliver and maintain company features.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">Frontend / JavaScript Developer</span>
+        <span class="job-date">July 2019 – September 2021</span>
+      </div>
+      <div class="job-company">Vericle Pacific Inc.</div>
+      <ul>
+        <li>Built front-end features in JavaScript and jQuery for client systems with medical functionalities.</li>
+        <li>Worked with developers across teams on client system development.</li>
+        <li>Acted as Quality Analyst, testing existing and new functionality.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">React JavaScript Developer</span>
+        <span class="job-date">October 2018 – April 2019</span>
+      </div>
+      <div class="job-company">Virtual Web Assist Inc.</div>
+      <ul>
+        <li>Developed client systems as a React front-end developer using React, JavaScript, Redux, HTML, CSS/SASS and MySQL.</li>
+        <li>Used UI frameworks (Material UI, Semantic UI, React Bootstrap) with Webpack, ESLint, JSX, Docker, npm and Git.</li>
+        <li>Collaborated with different developers on client projects.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">Web Development Intern</span>
+        <span class="job-date">2017</span>
+      </div>
+      <div class="job-company">Linkage Web Development</div>
+      <ul>
+        <li>Worked on client websites using WordPress, PHP, HTML, Bootstrap, JavaScript, SASS/CSS and SQL.</li>
+        <li>Created website wireframes and designs with Adobe Photoshop, Fireworks and Illustrator.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt>
+      <dd>JavaScript (ES6+), TypeScript, HTML5, CSS3, SCSS/SASS, SQL</dd>
+      <dt>Frameworks and Libraries</dt>
+      <dd>React, Next.js (App Router, static export), Redux, TanStack Query (React Query), jQuery, Tailwind CSS, Material UI, Semantic UI, React Bootstrap, Bootstrap, React Router</dd>
+      <dt>AI and Automation</dt>
+      <dd>Claude Code, OpenCode, working with LLMs, Model Context Protocol (MCP), Spec-Driven Development (SDD), AI-assisted coding and code review, workflow automation</dd>
+      <dt>Testing, Quality and Monitoring</dt>
+      <dd>SonarQube, frontend UI profiling, ESLint, Grafana, manual QA and functional testing</dd>
+      <dt>CI/CD and Deployment</dt>
+      <dd>GitHub Actions, GitHub Pages, static site deployment, build-time secret management</dd>
+      <dt>Tools and Platforms</dt>
+      <dd>Git, GitLab, GitHub, SVN, Jira, Confluence, Slack, Figma, Webpack, Babel, npm, Yarn, Docker, VS Code, WebStorm</dd>
+      <dt>Other</dt>
+      <dd>Node.js, MySQL, Progressive Web Apps (PWA), responsive design, accessible UI (ARIA, keyboard navigation), Linux, Windows, macOS</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-title">Portfolio v2 — Next.js Portfolio, Contact Form &amp; CI/CD</span>
+        <span class="project-date">2026</span>
+      </div>
+      <div class="project-tools">Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, GitHub Actions, GitHub Pages, Web3Forms</div>
+      <ul>
+        <li>Built a statically exported Next.js portfolio with a space-age responsive UI and deployed it automatically to GitHub Pages via a GitHub Actions workflow.</li>
+        <li>Integrated a serverless "Message Me" contact form using Web3Forms, with client-side validation, honeypot spam protection, loading/success/error states and a direct-email fallback.</li>
+        <li>Configured GitHub Actions repository secrets to inject build-time environment variables into the static build, and resolved a GitHub API 403 rate-limit issue by migrating Build Log fetching to raw GitHub CDN content.</li>
+        <li>Implemented accessible modal dialogs (ARIA dialog semantics, Escape-to-close) and a live Build Log with pagination, loading skeletons and retry handling.</li>
+      </ul>
+      <p class="project-tools">Live: <a href="https://raphael-x-ev.github.io/">raphael-x-ev.github.io</a> | Code: <a href="https://github.com/raphael-x-ev/portfolio-v2">github.com/raphael-x-ev/portfolio-v2</a></p>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-title">Patient Information Management System</span>
+        <span class="project-date">Fort Del Pilar Station Hospital</span>
+      </div>
+      <div class="project-tools">JavaScript, CSS3, Bootstrap, AdminLTE, npm, MySQL, Node.js, Apache server</div>
+      <p>Front-end developer for a web application that manages patient information.</p>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-title">Baguio's Best Choice Promotional Website</span>
+        <span class="project-date">2018</span>
+      </div>
+      <p>Developed version 1 of a responsive, mobile-friendly promotional website for marketing the company.</p>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-title">ReactJS Portfolio (v1)</span>
+        <span class="project-date">2019</span>
+      </div>
+      <p>Built a personal website with React, React Router, Webpack, Babel, SCSS, Semantic UI, HTML and JavaScript, deployed on GitHub Pages at <a href="https://raphael-x-ev.github.io/">https://raphael-x-ev.github.io/</a>.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <p class="small"><strong>Bachelor of Science in Information Technology</strong> — Saint Louis University, Baguio | Graduated 2018</p>
+  </section>
+
+  <section class="two-col">
+    <div>
+      <h2>Conferences</h2>
+      <ul class="inline-list">
+        <li>Trend Micro Cyber-Security Conference, April 2017</li>
+        <li>ISACA Conference, September 2017</li>
+        <li>From Ideation to Executions: Creating Apps with Emerging Technologies, December 2017</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Additional Skills</h2>
+      <p class="small">Photography, graphic design, Adobe Photoshop, Lightroom, Illustrator, network and hardware troubleshooting.</p>
+      <p class="small" style="margin-top: 8px;"><strong>References:</strong> Available upon request.</p>
+    </div>
+  </section>
+</div>
+</body>
+</html>

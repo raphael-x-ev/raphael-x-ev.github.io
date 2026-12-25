@@ -10,7 +10,8 @@ export const experience: Experience[] = [
   {
     company: "GreyTech Services Inc.",
     role: "Frontend Developer (React)",
-    start: "2024",
+    start: "November 2024",
+    end: "December 2026",
     summary: "Develop and maintain React front-end applications focusing on React, Redux, and SCSS/SASS in collaboration with developers and QA. Upgraded applications to current React versions applying modern patterns. Utilize AI tools (Claude Code via MCP servers connected to Jira, Confluence, GitLab, Figma, Slack, Grafana, and SonarQube) to accelerate development. Practice spec-driven development (SDD), build task automation, run SonarQube analysis for code quality, and profile frontend UI performance to optimize responsiveness.",
   },
   {
