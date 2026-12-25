@@ -15,7 +15,14 @@ type Status = "idle" | "submitting" | "success" | "error";
 const fieldClass =
   "w-full rounded-xl border border-white/10 bg-void/60 px-4 py-2.5 text-sm text-cream placeholder:text-slate-blue transition-colors focus:border-aqua/50 focus:outline-none";
 
-export function MessageButton({ className = "" }: { className?: string }) {
+export function MessageButton({
+  className = "",
+  variant = "channel",
+}: {
+  className?: string;
+  variant?: "channel" | "icon";
+}) {
+  const isIcon = variant === "icon";
   const [isOpen, setIsOpen] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
@@ -91,11 +98,27 @@ export function MessageButton({ className = "" }: { className?: string }) {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className={`cursor-pointer ${className}`}
         type="button"
+        title="Message Me"
+        aria-label={isIcon ? "Message Me" : undefined}
+        className={
+          isIcon
+            ? `relative grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full border border-aqua/30 bg-aqua/10 text-aqua shadow-[0_0_22px_rgba(140,234,239,0.16)] transition-all duration-300 hover:bg-aqua hover:text-void active:scale-95 ${className}`
+            : `cursor-pointer ${className}`
+        }
       >
         <SendIcon className="h-4 w-4" />
-        <span>Message Me</span>
+        {isIcon ? (
+          <>
+            <span className="sr-only">Message Me</span>
+            <span
+              aria-hidden="true"
+              className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full border-2 border-noctilucent-900 bg-aqua"
+            />
+          </>
+        ) : (
+          <span>Message Me</span>
+        )}
       </button>
 
       <ContactModal
