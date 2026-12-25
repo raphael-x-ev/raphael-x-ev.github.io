@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { NavTabs } from "@/components/layout/nav-tabs";
 import { OrbitMark } from "@/components/ui/orbit-mark";
+import { MessageButton } from "@/components/ui/message-modal";
 import { site } from "@/lib/site";
 
 export function Header() {
@@ -23,7 +24,10 @@ export function Header() {
           </span>
         </Link>
 
-        <NavTabs />
+        <div className="flex items-center gap-2">
+          <NavTabs />
+          <MessageButton variant="icon" />
+        </div>
       </div>
     </header>
   );
