@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { SectionHeading } from "@/components/ui/section-heading";
 import { experience } from "@/data/experience";
+
+export const metadata: Metadata = {
+  title: "Career",
+  description:
+    "Work experience and career timeline of Raphael E. Valdez — front-end engineering with React and TypeScript, now focused on AI Driven Development and full-stack development.",
+};
 
 export default function CareerPage() {
   return (

@@ -1,5 +1,14 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+
 import { SectionHeading } from "@/components/ui/section-heading";
 import { projects } from "@/data/projects";
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description:
+    "Selected projects and experiments by Raphael E. Valdez — React, Next.js, TypeScript, and AI-assisted engineering work.",
+};
 
 function OrbitGlyph({ className = "" }: { className?: string }) {
   return (
@@ -45,59 +54,204 @@ export default function ProjectsPage() {
         {projects.map((project, index) => {
           const href = project.href ?? project.repo;
 
+          if (project.featured && project.image) {
+            return (
+              <li
+                key={project.slug}
+                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] transition-all duration-300 hover:border-aqua/30 hover:bg-white/[0.035] sm:col-span-2"
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-ultramarine/25 blur-3xl transition-colors duration-500 group-hover:bg-aqua/10"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-32 -right-16 h-64 w-64 rounded-full bg-aqua/[0.07] blur-3xl"
+                />
+
+                <div className="relative grid gap-8 p-6 sm:grid-cols-[minmax(0,0.78fr)_minmax(0,1fr)] sm:items-center sm:gap-10 sm:p-8">
+                  <figure className="relative mx-auto w-full max-w-[19rem] sm:max-w-[22rem]">
+                    <div className="overflow-hidden rounded-xl border border-white/10 bg-noctilucent-950/70 p-2 shadow-[0_36px_70px_-32px_rgba(0,0,0,0.95)] transition-transform duration-500 group-hover:-translate-y-1">
+                      <Image
+                        src={project.image.src}
+                        width={project.image.width}
+                        height={project.image.height}
+                        alt={project.image.alt}
+                        priority
+                        sizes="(min-width: 640px) 22rem, 70vw"
+                        className="h-auto w-full rounded-lg"
+                      />
+                    </div>
+                    {project.image.caption && (
+                      <figcaption className="mt-3 text-center font-mono text-[9px] uppercase tracking-[0.22em] text-mist/80">
+                        {project.image.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+
+                  <div className="flex flex-col">
+                    <div className="flex items-start justify-between gap-4">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-aqua/90">
+                        PRJ—{String(index + 1).padStart(2, "0")}
+                      </span>
+                      <OrbitGlyph className="h-10 w-10 shrink-0 text-white/15 transition-colors duration-300 group-hover:text-aqua/70" />
+                    </div>
+
+                    <h3 className="mt-6 font-display text-3xl uppercase leading-[0.95] text-cream sm:text-[2rem] lg:text-[2.15rem] xl:text-4xl">
+                      {project.title}
+                    </h3>
+                    <p className="mt-3 max-w-md text-sm leading-relaxed text-mist">
+                      {project.description}
+                    </p>
+
+                    <div className="mt-6 flex flex-wrap gap-1.5">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-cream/70"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {href && (
+                      <div className="mt-8">
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View ${project.title} on GitHub`}
+                          className="inline-flex items-center gap-3 border-t border-white/10 pt-5 font-mono text-[10px] uppercase tracking-[0.22em] text-aqua transition-colors group-hover:text-cream"
+                        >
+                          <span>View project</span>
+                          <span
+                            aria-hidden="true"
+                            className="text-base leading-none transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                          >
+                            ↗
+                          </span>
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </li>
+            );
+          }
+
+          const preview = project.image ? (
+            <>
+              <div className="flex items-center gap-1.5 border-b border-white/10 bg-white/[0.03] px-3 py-2">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 rounded-full bg-[#ff5f57]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 rounded-full bg-[#febc2e]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 rounded-full bg-[#28c840]"
+                />
+                {project.image.label && (
+                  <span className="ml-2 min-w-0 flex-1 truncate font-mono text-[9px] tracking-[0.06em] text-mist/75">
+                    {project.image.label}
+                  </span>
+                )}
+                <span
+                  aria-hidden="true"
+                  className="shrink-0 text-xs leading-none text-aqua/80 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                >
+                  ↗
+                </span>
+              </div>
+              <div className="relative aspect-[16/10] overflow-hidden bg-noctilucent-950">
+                <Image
+                  src={project.image.src}
+                  alt={project.image.alt}
+                  fill
+                  sizes="(min-width: 640px) 46vw, 100vw"
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.035]"
+                />
+              </div>
+            </>
+          ) : null;
+
+          const previewClass =
+            "relative m-3 mb-0 block overflow-hidden rounded-xl border border-white/10 bg-noctilucent-950/70";
+
           return (
             <li
               key={project.slug}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-aqua/30 hover:bg-white/[0.035]"
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] transition-all duration-300 hover:-translate-y-1 hover:border-aqua/30 hover:bg-white/[0.035]"
             >
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-ultramarine/25 blur-3xl transition-colors duration-500 group-hover:bg-aqua/10"
               />
 
-              <div className="relative flex items-start justify-between gap-4">
-                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-aqua/90">
-                  PRJ—{String(index + 1).padStart(2, "0")}
-                </span>
-                <OrbitGlyph className="h-10 w-10 shrink-0 text-white/15 transition-colors duration-300 group-hover:text-aqua/70" />
-              </div>
-
-              <h3 className="relative mt-8 font-display text-3xl uppercase leading-[0.95] text-cream sm:text-[2rem]">
-                {project.title}
-              </h3>
-              <p className="relative mt-3 text-sm leading-relaxed text-mist">
-                {project.description}
-              </p>
-
-              <div className="relative mt-6 flex flex-wrap gap-1.5">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-cream/70"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <div className="relative mt-6 flex flex-1 flex-col justify-end">
-                {href && (
+              {preview &&
+                (href ? (
                   <a
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`View ${project.title} on GitHub`}
-                    className="flex items-center justify-between border-t border-white/10 pt-5 font-mono text-[10px] uppercase tracking-[0.22em] text-aqua transition-colors after:absolute after:inset-0 after:content-[''] group-hover:text-cream"
+                    aria-label={`Open ${project.title} project preview`}
+                    className={previewClass}
                   >
-                    <span>View project</span>
-                    <span
-                      aria-hidden="true"
-                      className="text-base leading-none transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    >
-                      ↗
-                    </span>
+                    {preview}
                   </a>
-                )}
+                ) : (
+                  <div className={previewClass}>{preview}</div>
+                ))}
+
+              <div className="relative flex flex-1 flex-col p-6">
+                <div className="flex items-start justify-between gap-4">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-aqua/90">
+                    PRJ—{String(index + 1).padStart(2, "0")}
+                  </span>
+                  <OrbitGlyph className="h-10 w-10 shrink-0 text-white/15 transition-colors duration-300 group-hover:text-aqua/70" />
+                </div>
+
+                <h3 className="mt-6 font-display text-3xl uppercase leading-[0.95] text-cream sm:text-[2rem]">
+                  {project.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-mist">
+                  {project.description}
+                </p>
+
+                <div className="mt-6 flex flex-wrap gap-1.5">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-cream/70"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-6 flex flex-1 flex-col justify-end">
+                  {href && (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${project.title} on GitHub`}
+                      className="flex items-center justify-between border-t border-white/10 pt-5 font-mono text-[10px] uppercase tracking-[0.22em] text-aqua transition-colors group-hover:text-cream"
+                    >
+                      <span>View project</span>
+                      <span
+                        aria-hidden="true"
+                        className="text-base leading-none transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      >
+                        ↗
+                      </span>
+                    </a>
+                  )}
+                </div>
               </div>
             </li>
           );

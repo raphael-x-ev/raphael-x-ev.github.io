@@ -18,7 +18,7 @@ export const experience: Experience[] = [
     company: "iAccess Vision",
     role: "ReactJS JavaScript Developer",
     start: "September 2021",
-    end: "2024",
+    end: "November 2024",
     summary: "Developed and maintained Progressive Web App (PWA) functionality using React, Redux, and SCSS/SASS. Collaborated with a small team of developers and QA to deliver and maintain company features.",
   },
   {
