@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 
+import { LoadableImage } from "@/components/ui/loadable-image";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { projects } from "@/data/projects";
 
@@ -72,13 +72,14 @@ export default function ProjectsPage() {
                 <div className="relative grid gap-8 p-6 sm:grid-cols-[minmax(0,0.78fr)_minmax(0,1fr)] sm:items-center sm:gap-10 sm:p-8">
                   <figure className="relative mx-auto w-full max-w-[19rem] sm:max-w-[22rem]">
                     <div className="overflow-hidden rounded-xl border border-white/10 bg-noctilucent-950/70 p-2 shadow-[0_36px_70px_-32px_rgba(0,0,0,0.95)] transition-transform duration-500 group-hover:-translate-y-1">
-                      <Image
+                      <LoadableImage
                         src={project.image.src}
                         width={project.image.width}
                         height={project.image.height}
                         alt={project.image.alt}
-                        priority
+                        preload
                         sizes="(min-width: 640px) 22rem, 70vw"
+                        frameClassName="relative overflow-hidden rounded-lg bg-noctilucent-850"
                         className="h-auto w-full rounded-lg"
                       />
                     </div>
@@ -167,15 +168,14 @@ export default function ProjectsPage() {
                   ↗
                 </span>
               </div>
-              <div className="relative aspect-[16/10] overflow-hidden bg-noctilucent-950">
-                <Image
-                  src={project.image.src}
-                  alt={project.image.alt}
-                  fill
-                  sizes="(min-width: 640px) 46vw, 100vw"
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.035]"
-                />
-              </div>
+              <LoadableImage
+                src={project.image.src}
+                alt={project.image.alt}
+                fill
+                sizes="(min-width: 640px) 46vw, 100vw"
+                frameClassName="relative aspect-[16/10] overflow-hidden bg-noctilucent-950"
+                className="object-cover object-top group-hover:scale-[1.035]"
+              />
             </>
           ) : null;
 
