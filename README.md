@@ -7,7 +7,7 @@ Personal portfolio site for **Raphael E. Valdez**, a software engineer focused o
 - **Home** — Hero with resume download, mission profile, AI-driven development workflow, and contact channels.
 - **Career** — Timeline of work experience (roles, companies, date ranges, and summaries).
 - **Projects** — Selected projects and experiments with descriptions, tags, and links.
-- **Build Log** — Fetches work logs live from the [`raphael-x-ev/work-log`](https://github.com/raphael-x-ev/work-log) GitHub repository, parses their markdown frontmatter, and renders them with pagination (10 per page), loading skeletons, error handling, and retry.
+- **Build Log** — Work logs are pulled from the [`raphael-x-ev/work-log`](https://github.com/raphael-x-ev/work-log) GitHub repository at build time into a SQLite database, then queried in the browser with [`sql.js`](https://sql.js.org) (SQLite compiled to WebAssembly). Supports keyword search, tag filtering, and pagination (10 per page), with loading skeletons, error handling, retry, and a live GitHub fallback if the SQLite index is unavailable.
 - **Contact** — Email, WhatsApp, and Viber contact options plus a **Message Me** form (delivered to the owner's inbox via Web3Forms), all in modal dialogs. A quick Message Me icon is also available in the header on every page.
 - **Responsive + themed** — Space-age design with animated starfield, custom typography, and mobile-friendly navigation.
 
@@ -18,7 +18,8 @@ Personal portfolio site for **Raphael E. Valdez**, a software engineer focused o
 - [TypeScript](https://www.typescriptlang.org)
 - [Tailwind CSS 4](https://tailwindcss.com) (via `@tailwindcss/postcss` and `@tailwindcss/turbopack`)
 - [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) with Anton, Space Grotesk, and JetBrains Mono
-- GitHub REST API for the live Build Log
+- SQLite via [`sql.js`](https://sql.js.org) for the Build Log search index
+- GitHub raw content as the Build Log data source (and runtime fallback)
 - [Web3Forms](https://web3forms.com) for the static-site contact form
 - ESLint (`eslint-config-next`)
 - GitHub Actions + GitHub Pages for deployment
@@ -36,10 +37,13 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Build the static site into `out/` |
+| `npm run dev` | Refresh the Build Log SQLite index, then start the development server |
+| `npm run build` | Refresh the Build Log SQLite index, then build the static site into `out/` |
 | `npm run start` | Serve the production build |
 | `npm run lint` | Run ESLint |
+| `npm run db:work-logs` | Rebuild `public/data/work-logs.sqlite` from the work-log repo |
+
+`predev` and `prebuild` run `scripts/build-work-logs-db.mjs`, which fetches the markdown work logs from GitHub, writes the generated SQLite database to `public/data/work-logs.sqlite`, and copies the `sql.js` WebAssembly binary to `public/sql-wasm.wasm`. Both files are generated and gitignored; if the fetch fails, an existing database is kept.
 
 ### Environment variables
 
@@ -59,8 +63,9 @@ components/
   ui/              # Modals, starfield, horizon, icons, orbit mark, headings
   build-log-*.tsx  # Build log card and skeleton
 data/              # Projects and work experience content
-lib/               # Site metadata/nav, GitHub work-log fetcher/parser, utilities
-public/            # Static assets (resume, icons)
+lib/               # Site metadata/nav, work-log SQLite query layer, GitHub fallback fetcher, utilities
+scripts/           # Build-time scripts (work-log SQLite database generator)
+public/            # Static assets (resume, icons, generated SQLite DB + sql.js wasm)
 ```
 
 ## Deployment

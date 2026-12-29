@@ -17,6 +17,10 @@
 /.next/
 /out/
 
+# generated work log SQLite database + sql.js wasm
+/public/data/work-logs.sqlite
+/public/sql-wasm.wasm
+
 # production
 /build
 
