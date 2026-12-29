@@ -1,3 +1,5 @@
+import { parseMarkdownLog } from "@/lib/work-logs-parser.mjs";
+
 export type WorkLogEntry = {
   date: string;
   title: string;
@@ -37,64 +39,4 @@ export async function fetchWorkLogs(): Promise<WorkLogEntry[]> {
   return logs.filter((log): log is WorkLogEntry => log !== null);
 }
 
-/** Keep in sync with splitFrontmatter in scripts/build-work-logs-db.mjs. */
-function splitFrontmatter(markdown: string) {
-  const lines = markdown.split(/\r?\n/);
-  if (lines[0]?.trim() !== "---") {
-    return { frontmatter: "", hasFrontmatter: false, content: markdown.trim() };
-  }
 
-  const closingIndex = lines.findIndex(
-    (line, index) => index > 0 && line.trim() === "---"
-  );
-  if (closingIndex === -1) {
-    return { frontmatter: "", hasFrontmatter: false, content: markdown.trim() };
-  }
-
-  return {
-    frontmatter: lines.slice(1, closingIndex).join("\n"),
-    hasFrontmatter: true,
-    content: lines.slice(closingIndex + 1).join("\n").trim(),
-  };
-}
-
-export function parseMarkdownLog(
-  markdown: string,
-  fallbackDate: string
-): WorkLogEntry | null {
-  const { frontmatter, hasFrontmatter, content } =
-    splitFrontmatter(markdown);
-
-  let date = fallbackDate;
-  let title = "Work Log";
-  let tags: string[] = [];
-  let isPublic = false;
-
-  if (hasFrontmatter) {
-    const fm = frontmatter;
-    const dateMatch = fm.match(/date:\s*(.+)/);
-    if (dateMatch) date = dateMatch[1].trim();
-
-    const titleMatch = fm.match(/title:\s*(.+)/);
-    if (titleMatch) title = titleMatch[1].trim().replace(/^["']|["']$/g, "");
-
-    const tagsMatch = fm.match(/tags:\s*\[(.*?)\]/);
-    if (tagsMatch) {
-      tags = tagsMatch[1]
-        .split(",")
-        .map((t) => t.trim().replace(/^["']|["']$/g, ""))
-        .filter(Boolean);
-    }
-
-    const publicMatch = fm.match(/public:\s*(true|false)/i);
-    if (publicMatch) isPublic = publicMatch[1].toLowerCase() === "true";
-  }
-
-  return {
-    date,
-    title,
-    tags,
-    public: isPublic,
-    content,
-  };
-}
