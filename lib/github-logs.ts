@@ -37,20 +37,41 @@ export async function fetchWorkLogs(): Promise<WorkLogEntry[]> {
   return logs.filter((log): log is WorkLogEntry => log !== null);
 }
 
+/** Keep in sync with splitFrontmatter in scripts/build-work-logs-db.mjs. */
+function splitFrontmatter(markdown: string) {
+  const lines = markdown.split(/\r?\n/);
+  if (lines[0]?.trim() !== "---") {
+    return { frontmatter: "", hasFrontmatter: false, content: markdown.trim() };
+  }
+
+  const closingIndex = lines.findIndex(
+    (line, index) => index > 0 && line.trim() === "---"
+  );
+  if (closingIndex === -1) {
+    return { frontmatter: "", hasFrontmatter: false, content: markdown.trim() };
+  }
+
+  return {
+    frontmatter: lines.slice(1, closingIndex).join("\n"),
+    hasFrontmatter: true,
+    content: lines.slice(closingIndex + 1).join("\n").trim(),
+  };
+}
+
 export function parseMarkdownLog(
   markdown: string,
   fallbackDate: string
 ): WorkLogEntry | null {
-  const frontmatterRegex = /^---\s*([\s\S]*?)\s*---/;
-  const match = markdown.match(frontmatterRegex);
+  const { frontmatter, hasFrontmatter, content } =
+    splitFrontmatter(markdown);
 
   let date = fallbackDate;
   let title = "Work Log";
   let tags: string[] = [];
   let isPublic = false;
 
-  if (match) {
-    const fm = match[1];
+  if (hasFrontmatter) {
+    const fm = frontmatter;
     const dateMatch = fm.match(/date:\s*(.+)/);
     if (dateMatch) date = dateMatch[1].trim();
 
@@ -74,6 +95,6 @@ export function parseMarkdownLog(
     title,
     tags,
     public: isPublic,
-    content: markdown.replace(frontmatterRegex, "").trim(),
+    content,
   };
 }

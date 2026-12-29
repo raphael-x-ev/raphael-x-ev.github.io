@@ -22,18 +22,39 @@ async function fetchText(url) {
   return res.text();
 }
 
+/** Keep in sync with splitFrontmatter in lib/github-logs.ts. */
+function splitFrontmatter(markdown) {
+  const lines = markdown.split(/\r?\n/);
+  if (lines[0]?.trim() !== "---") {
+    return { frontmatter: "", hasFrontmatter: false, content: markdown.trim() };
+  }
+
+  const closingIndex = lines.findIndex(
+    (line, index) => index > 0 && line.trim() === "---"
+  );
+  if (closingIndex === -1) {
+    return { frontmatter: "", hasFrontmatter: false, content: markdown.trim() };
+  }
+
+  return {
+    frontmatter: lines.slice(1, closingIndex).join("\n"),
+    hasFrontmatter: true,
+    content: lines.slice(closingIndex + 1).join("\n").trim(),
+  };
+}
+
 /** Keep in sync with parseMarkdownLog in lib/github-logs.ts. */
 function parseMarkdownLog(markdown, fallbackDate) {
-  const frontmatterRegex = /^---\s*([\s\S]*?)\s*---/;
-  const match = markdown.match(frontmatterRegex);
+  const { frontmatter, hasFrontmatter, content } =
+    splitFrontmatter(markdown);
 
   let date = fallbackDate;
   let title = "Work Log";
   let tags = [];
   let isPublic = false;
 
-  if (match) {
-    const fm = match[1];
+  if (hasFrontmatter) {
+    const fm = frontmatter;
     const dateMatch = fm.match(/date:\s*(.+)/);
     if (dateMatch) date = dateMatch[1].trim();
 
@@ -57,7 +78,7 @@ function parseMarkdownLog(markdown, fallbackDate) {
     title,
     tags,
     public: isPublic,
-    content: markdown.replace(frontmatterRegex, "").trim(),
+    content,
   };
 }
 
