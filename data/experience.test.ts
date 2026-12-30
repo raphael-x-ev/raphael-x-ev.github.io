@@ -13,7 +13,10 @@ describe("experience data", () => {
       expect(job.company.trim()).not.toBe("");
       expect(job.role.trim()).not.toBe("");
       expect(job.start.trim()).not.toBe("");
-      expect(job.summary.trim()).not.toBe("");
+      expect(job.highlights.length).toBeGreaterThan(0);
+      for (const highlight of job.highlights) {
+        expect(highlight.trim()).not.toBe("");
+      }
       if (job.end !== undefined) {
         expect(job.end.trim()).not.toBe("");
       }
