@@ -61,9 +61,11 @@ export default function CareerPage() {
                     {job.start} — {job.end ?? "Present"}
                   </span>
                 </div>
-                <p className="mt-4 text-sm leading-relaxed text-mist sm:text-[15px]">
-                  {job.summary}
-                </p>
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-mist marker:text-aqua sm:text-[15px]">
+                  {job.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
               </article>
             </li>
           );
