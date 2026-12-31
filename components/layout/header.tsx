@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { NavTabs } from "@/components/layout/nav-tabs";
-import { OrbitMark } from "@/components/ui/orbit-mark";
+import { ScrollOrbitMark } from "@/components/ui/scroll-orbit-mark";
 import { MessageButton } from "@/components/ui/message-modal";
 import { site } from "@/lib/site";
 
@@ -13,7 +13,7 @@ export function Header() {
           className="group flex min-w-0 items-center gap-3"
           aria-label={`${site.name} — home`}
         >
-          <OrbitMark className="h-10 w-10 transition-colors duration-300 group-hover:border-aqua/50" />
+          <ScrollOrbitMark className="h-10 w-10" />
           <span className="hidden min-w-0 flex-col sm:flex">
             <span className="truncate font-display text-lg uppercase leading-none tracking-[0.05em] text-cream">
               {site.name}

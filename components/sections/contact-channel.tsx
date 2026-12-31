@@ -23,7 +23,7 @@ export function ContactChannel() {
         <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-aqua">
-              03 / Open Channel
+              04 / Open Channel
             </p>
             <h2 className="mt-4 font-display text-4xl uppercase leading-[0.92] text-cream sm:text-5xl">
               Let&apos;s build

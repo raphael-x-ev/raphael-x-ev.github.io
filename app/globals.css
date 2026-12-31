@@ -77,6 +77,38 @@ body::before {
   animation: twinkle 5s ease-in-out infinite;
 }
 
+/* Staggered entrance for filtered skill cards. */
+@keyframes skills-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.skills-enter {
+  animation: skills-in 0.3s ease-out both;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-orbit-ring {
+  transition: stroke-dashoffset 120ms linear;
+  filter: drop-shadow(
+    0 0 calc(2px + var(--scroll-progress, 0) * 7px) rgba(140, 234, 239, 0.8)
+  );
+}
+
 /* Skeleton placeholder for project images while they load. */
 @keyframes img-shimmer {
   100% {
