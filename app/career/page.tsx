@@ -15,7 +15,7 @@ export default function CareerPage() {
     <div className="flex flex-col gap-10 py-4 sm:py-8">
       <header className="flex flex-col gap-4 border-b border-white/10 pb-7">
         <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-aqua">
-          04 / Flight Record
+          05 / Flight Record
         </p>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading>Career</SectionHeading>

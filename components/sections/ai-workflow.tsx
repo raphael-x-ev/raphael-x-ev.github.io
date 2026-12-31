@@ -27,7 +27,7 @@ export function AiWorkflow() {
       <div className="flex flex-col gap-5 border-b border-white/10 pb-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
         <div className="shrink-0">
           <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-aqua">
-            02 / AI Flight Plan
+            03 / AI Flight Plan
           </p>
           <SectionHeading className="mt-3 max-w-3xl">
             AI Driven Development

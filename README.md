@@ -4,7 +4,7 @@ Personal portfolio site for **Raphael E. Valdez**, a software engineer focused o
 
 ## What it does
 
-- **Home** — Hero with resume download, mission profile, AI-driven development workflow, and contact channels.
+- **Home** — Hero with resume download, mission profile, a filterable Skills & Tools section (Frontend, Backend, AI & Automation, Tools & Platforms) with brand icons, AI-driven development workflow, and contact channels.
 - **Career** — Timeline of work experience (roles, companies, date ranges, and summaries).
 - **Projects** — Selected projects and experiments with descriptions, tags, and links.
 - **Build Log** — Work logs are pulled from the [`raphael-x-ev/work-log`](https://github.com/raphael-x-ev/work-log) GitHub repository at build time into a SQLite database, then queried in the browser with [`sql.js`](https://sql.js.org) (SQLite compiled to WebAssembly). Supports keyword search, tag filtering, and pagination (10 per page), with loading skeletons, error handling, retry, and a live GitHub fallback if the SQLite index is unavailable.
@@ -18,6 +18,7 @@ Personal portfolio site for **Raphael E. Valdez**, a software engineer focused o
 - [TypeScript](https://www.typescriptlang.org)
 - [Tailwind CSS 4](https://tailwindcss.com) (via `@tailwindcss/postcss` and `@tailwindcss/turbopack`)
 - [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) with Anton, Space Grotesk, and JetBrains Mono
+- [`react-icons`](https://react-icons.github.io/react-icons/) for skill and tool brand icons
 - SQLite via [`sql.js`](https://sql.js.org) for the Build Log search index
 - GitHub raw content as the Build Log data source (and runtime fallback)
 - [Web3Forms](https://web3forms.com) for the static-site contact form
@@ -59,10 +60,10 @@ Copy `.env.example` to `.env.local` and fill in the values you need:
 app/               # Pages (home, career, projects, build-log), layout, global styles
 components/
   layout/          # Header, footer, navigation tabs
-  sections/        # Home page sections (hero, mission profile, AI workflow, contact)
+  sections/        # Home page sections (hero, mission profile, skills, AI workflow, contact)
   ui/              # Modals, starfield, horizon, icons, orbit mark, headings
   build-log-*.tsx  # Build log card and skeleton
-data/              # Projects and work experience content
+data/              # Projects, skills, and work experience content
 lib/               # Site metadata/nav, work-log SQLite query layer, GitHub fallback fetcher, utilities
 scripts/           # Build-time scripts (work-log SQLite database generator)
 public/            # Static assets (resume, icons, generated SQLite DB + sql.js wasm)

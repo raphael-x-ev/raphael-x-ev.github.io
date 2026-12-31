@@ -39,7 +39,7 @@ export default function ProjectsPage() {
     <div className="flex flex-col gap-10 py-4 sm:py-8">
       <header className="flex flex-col gap-4 border-b border-white/10 pb-7">
         <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-aqua">
-          05 / Payloads
+          06 / Payloads
         </p>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading>Projects</SectionHeading>

@@ -105,7 +105,7 @@ export default function BuildLogPage() {
     <div className="flex flex-col gap-8 py-4 sm:py-8">
       <header className="flex flex-col gap-5 border-b border-white/10 pb-8">
         <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-aqua">
-          06 / Transmissions
+          07 / Transmissions
         </p>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
