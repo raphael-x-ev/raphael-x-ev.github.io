@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { SectionHeading } from "@/components/ui/section-heading";
+import { certifications } from "@/data/certifications";
 import { experience } from "@/data/experience";
 
 export const metadata: Metadata = {
   title: "Career",
   description:
-    "Work experience and career timeline of Raphael E. Valdez — front-end engineering with React and TypeScript, now focused on AI Driven Development and full-stack development.",
+    "Work experience, certifications and career timeline of Raphael E. Valdez — front-end engineering with React and TypeScript, now focused on AI Driven Development and full-stack development.",
 };
 
 export default function CareerPage() {
@@ -71,6 +72,54 @@ export default function CareerPage() {
           );
         })}
       </ol>
+
+      <section
+        aria-labelledby="certifications-heading"
+        className="flex flex-col gap-5"
+      >
+        <div className="flex flex-col gap-2">
+          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-aqua">
+            Credentials
+          </p>
+          <h2
+            id="certifications-heading"
+            className="font-display text-4xl uppercase leading-[0.9] tracking-[-0.01em] text-cream sm:text-5xl"
+          >
+            Certifications
+          </h2>
+        </div>
+
+        <ul className="flex flex-col gap-4">
+          {certifications.map((certification) => (
+            <li key={certification.url}>
+              <article className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-all duration-300 hover:border-aqua/25 hover:bg-white/[0.035] sm:flex-row sm:items-center sm:justify-between sm:p-6">
+                <div className="flex flex-col gap-1.5">
+                  <h3 className="text-lg font-semibold leading-snug text-cream sm:text-xl">
+                    {certification.title}
+                  </h3>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-aqua">
+                    {certification.issuer}
+                    {certification.duration
+                      ? ` · ${certification.duration}`
+                      : ""}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={certification.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-fit items-center gap-1.5 rounded-full border border-aqua/35 bg-aqua/[0.08] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-aqua transition-colors hover:border-aqua/60 hover:bg-aqua/[0.16] hover:text-cream"
+                  >
+                    View certificate
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <Link
         href="/"
