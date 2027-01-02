@@ -1,3 +1,5 @@
+import { parseMarkdownLog } from "@/lib/work-logs-parser.mjs";
+
 export type WorkLogEntry = {
   date: string;
   title: string;
@@ -37,43 +39,4 @@ export async function fetchWorkLogs(): Promise<WorkLogEntry[]> {
   return logs.filter((log): log is WorkLogEntry => log !== null);
 }
 
-export function parseMarkdownLog(
-  markdown: string,
-  fallbackDate: string
-): WorkLogEntry | null {
-  const frontmatterRegex = /^---\s*([\s\S]*?)\s*---/;
-  const match = markdown.match(frontmatterRegex);
 
-  let date = fallbackDate;
-  let title = "Work Log";
-  let tags: string[] = [];
-  let isPublic = false;
-
-  if (match) {
-    const fm = match[1];
-    const dateMatch = fm.match(/date:\s*(.+)/);
-    if (dateMatch) date = dateMatch[1].trim();
-
-    const titleMatch = fm.match(/title:\s*(.+)/);
-    if (titleMatch) title = titleMatch[1].trim().replace(/^["']|["']$/g, "");
-
-    const tagsMatch = fm.match(/tags:\s*\[(.*?)\]/);
-    if (tagsMatch) {
-      tags = tagsMatch[1]
-        .split(",")
-        .map((t) => t.trim().replace(/^["']|["']$/g, ""))
-        .filter(Boolean);
-    }
-
-    const publicMatch = fm.match(/public:\s*(true|false)/i);
-    if (publicMatch) isPublic = publicMatch[1].toLowerCase() === "true";
-  }
-
-  return {
-    date,
-    title,
-    tags,
-    public: isPublic,
-    content: markdown.replace(frontmatterRegex, "").trim(),
-  };
-}

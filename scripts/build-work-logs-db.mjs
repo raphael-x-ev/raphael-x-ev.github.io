@@ -2,6 +2,7 @@ import { copyFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import initSqlJs from "sql.js";
+import { parseMarkdownLog } from "../lib/work-logs-parser.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC_DIR = path.join(ROOT, "public");
@@ -20,45 +21,6 @@ async function fetchText(url) {
     throw new Error(`${url} responded with ${res.status}`);
   }
   return res.text();
-}
-
-/** Keep in sync with parseMarkdownLog in lib/github-logs.ts. */
-function parseMarkdownLog(markdown, fallbackDate) {
-  const frontmatterRegex = /^---\s*([\s\S]*?)\s*---/;
-  const match = markdown.match(frontmatterRegex);
-
-  let date = fallbackDate;
-  let title = "Work Log";
-  let tags = [];
-  let isPublic = false;
-
-  if (match) {
-    const fm = match[1];
-    const dateMatch = fm.match(/date:\s*(.+)/);
-    if (dateMatch) date = dateMatch[1].trim();
-
-    const titleMatch = fm.match(/title:\s*(.+)/);
-    if (titleMatch) title = titleMatch[1].trim().replace(/^["']|["']$/g, "");
-
-    const tagsMatch = fm.match(/tags:\s*\[(.*?)\]/);
-    if (tagsMatch) {
-      tags = tagsMatch[1]
-        .split(",")
-        .map((t) => t.trim().replace(/^["']|["']$/g, ""))
-        .filter(Boolean);
-    }
-
-    const publicMatch = fm.match(/public:\s*(true|false)/i);
-    if (publicMatch) isPublic = publicMatch[1].toLowerCase() === "true";
-  }
-
-  return {
-    date,
-    title,
-    tags,
-    public: isPublic,
-    content: markdown.replace(frontmatterRegex, "").trim(),
-  };
 }
 
 async function fetchWorkLogs() {
