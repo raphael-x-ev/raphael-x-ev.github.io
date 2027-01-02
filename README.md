@@ -5,7 +5,7 @@ Personal portfolio site for **Raphael E. Valdez**, a software engineer focused o
 ## What it does
 
 - **Home** — Hero with resume download, mission profile, a filterable Skills & Tools section (Frontend, Backend, AI & Automation, Tools & Platforms) with brand icons, AI-driven development workflow, and contact channels.
-- **Career** — Timeline of work experience (roles, companies, date ranges, and summaries).
+- **Career** — Timeline of work experience (roles, companies, date ranges, and summaries) plus certifications with verifiable credential links.
 - **Projects** — Selected projects and experiments with descriptions, tags, and links.
 - **Build Log** — Work logs are pulled from the [`raphael-x-ev/work-log`](https://github.com/raphael-x-ev/work-log) GitHub repository at build time into a SQLite database, then queried in the browser with [`sql.js`](https://sql.js.org) (SQLite compiled to WebAssembly). Supports keyword search, tag filtering, and pagination (10 per page), with loading skeletons, error handling, retry, and a live GitHub fallback if the SQLite index is unavailable.
 - **Contact** — Email, WhatsApp, and Viber contact options plus a **Message Me** form (delivered to the owner's inbox via Web3Forms), all in modal dialogs. A quick Message Me icon is also available in the header on every page.
